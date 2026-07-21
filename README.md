@@ -19,6 +19,40 @@ An AI-powered image processing system built with **Node.js, Express, React, Mong
 
 ---
 
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+
+<p align="center">
+  <img src="screenshots/home.png" width="900">
+</p>
+
+---
+
+### 📤 Upload Image
+
+<p align="center">
+  <img src="screenshots/upload.png" width="900">
+</p>
+
+---
+
+### 📊 Processing Result
+
+<p align="center">
+  <img src="screenshots/result.png" width="900">
+</p>
+
+---
+
+### 🐳 Running with Docker Compose
+
+<p align="center">
+  <img src="screenshots/docker.png" width="900">
+</p>
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Frontend
