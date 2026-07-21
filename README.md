@@ -1,21 +1,25 @@
-# AI Image Processing System
+# 🖼️ AI Image Processing System
 
-An AI-powered image processing application that performs intelligent analysis on uploaded images using OCR, metadata extraction, blur detection, brightness analysis, duplicate detection, and image quality evaluation. The application processes images asynchronously using BullMQ and Redis.
+An AI-powered image processing system built with **Node.js, Express, React, MongoDB Atlas, Redis, BullMQ, Docker, OCR, and Sharp**. The application processes uploaded images asynchronously and provides metadata extraction, OCR, blur detection, brightness analysis, duplicate detection, and an overall quality score.
 
-## Features
+---
 
-- Upload image files
-- Asynchronous image processing with BullMQ
-- OCR (Optical Character Recognition) using Tesseract.js
-- Image metadata extraction using Sharp
-- Blur detection
-- Brightness analysis
-- Duplicate image detection
-- Image quality score calculation
-- Processing status tracking
-- MongoDB storage for processed image data
+## ✨ Features
 
-## Tech Stack
+- 📤 Upload image files
+- 📄 OCR (Optical Character Recognition)
+- 📷 Image metadata extraction
+- 🌫 Blur detection
+- ☀️ Brightness analysis
+- 🔍 Duplicate image detection
+- ⭐ Image quality score calculation
+- ⚡ Asynchronous image processing using BullMQ
+- 📊 Real-time processing status updates
+- 🐳 Dockerized full-stack application
+
+---
+
+## 🛠️ Tech Stack
 
 ### Frontend
 - React
@@ -26,126 +30,251 @@ An AI-powered image processing application that performs intelligent analysis on
 ### Backend
 - Node.js
 - Express.js
-- MongoDB
+
+### Database
+- MongoDB Atlas
 - Mongoose
-- BullMQ
+
+### Queue & Cache
 - Redis
+- BullMQ
+
+### Image Processing
 - Sharp
-- Tesseract.js
+- Tesseract OCR
 
-## Project Structure
+### DevOps
+- Docker
+- Docker Compose
 
-```
-Intelligent-Media-Processing
+---
+
+# 📁 Project Structure
+
+```text
+Intelligent-Media-Processing/
 │
-├── backend
-│   ├── src
-│   ├── uploads
-│   ├── package.json
-│   └── .env.example
-│
-├── frontend
-│   ├── src
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── workers/
+│   │   └── server.js
+│   ├── Dockerfile
+│   ├── .dockerignore
 │   └── package.json
 │
-└── README.md
+├── frontend/
+│   ├── src/
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── package.json
+│
+├── docker-compose.yml
+├── README.md
+└── .gitignore
 ```
 
-## Installation
+---
 
-### 1. Clone the repository
+# ⚙️ Prerequisites
+
+Install the following before running the project.
+
+- Node.js
+- Docker Desktop
+- MongoDB Atlas Account
+
+-------------------------------------------------------------------
+
+# 🚀 Installation (Without Docker)
+
+## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/darshanbaja/Intelligent-Media-Processing.git
+cd Intelligent-Media-Processing
 ```
 
-### 2. Backend
+---
+
+## Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file:
+Create `.env`
 
 ```env
 PORT=5000
-MONGODB_URI=your_mongodb_connection_string
+
+MONGODB_URI=YOUR_MONGODB_CONNECTION_STRING
+
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
 ```
 
-Start the backend server:
+Start backend
 
 ```bash
-npm run dev
+npm start
 ```
 
-### 3. Start Redis
+---
 
-Ensure Redis is running locally on port 6379.
+## Worker
 
-### 4. Start Worker
+Open another terminal.
 
 ```bash
+cd backend
+
 node src/workers/imageWorker.js
 ```
 
-### 5. Frontend
+---
+
+## Frontend
 
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-## API Endpoints
+---
 
-### Upload Image
+## Redis
+
+Run Redis locally before starting the backend.
+
+----------------------------------------------------------------
+----------------------------------------------------------------
+
+# 🐳 Docker Setup
+
+## Build and Start
+
+```bash
+docker compose up --build
+```
+
+---
+
+## Stop Containers
+
+```bash
+docker compose down
+```
+
+---
+
+## Services
+
+| Service | Port |
+|----------|------|
+| Frontend | 5173 |
+| Backend | 5000 |
+| Redis | 6379 |
+
+The Docker setup automatically starts:
+
+- Frontend
+- Backend
+- BullMQ Worker
+- Redis
+
+MongoDB is connected through MongoDB Atlas.
+
+---
+
+# 📡 API Endpoints
+
+## Upload Image
 
 ```
 POST /api/images/upload
 ```
 
-### Check Processing Status
+---
+
+## Get Image Status
 
 ```
 GET /api/images/status/:imageId
 ```
 
-## Image Processing Pipeline
+---
 
-1. Upload image
-2. Store image
-3. Queue processing job
-4. Worker processes image
-5. Extract metadata
-6. Perform OCR
-7. Detect blur
-8. Analyze brightness
-9. Detect duplicates
-10. Calculate quality score
-11. Store results in MongoDB
-12. Return processing status
+# 🔄 Processing Pipeline
 
-## Sample Output
+```
+Upload Image
+      │
+      ▼
+Backend API
+      │
+      ▼
+BullMQ Queue
+      │
+      ▼
+Worker
+      │
+      ├── Metadata Extraction
+      ├── OCR
+      ├── Blur Detection
+      ├── Brightness Analysis
+      ├── Duplicate Detection
+      └── Quality Score
+      │
+      ▼
+MongoDB
+      │
+      ▼
+Frontend
+```
 
-The application returns:
+---
+
+# 📊 Analysis Performed
+
+Each uploaded image is analyzed for:
 
 - Image Metadata
-- OCR Extracted Text
-- Blur Detection Result
-- Brightness Analysis
+- OCR Text
+- Blur Detection
+- Brightness Status
 - Duplicate Detection
 - Image Quality Score
 
-## Future Improvements
+---
 
-- Face detection
-- Object detection
-- Image classification
-- Cloud storage integration
-- User authentication
-- Batch image processing
+# 🌟 Future Improvements
 
-## Author
+- User Authentication
+- Drag & Drop Upload
+- Batch Image Processing
+- Image Compression
+- AI Object Detection
+- Face Detection
+- Cloud Storage Integration
+- Processing Dashboard
+- Email Notifications
+
+---
+
+# 👨‍💻 Author
 
 Darshan
+
+Computer Science Engineering Student
+
+---
