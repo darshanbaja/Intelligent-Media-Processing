@@ -1,0 +1,31 @@
+{
+  "name": "intelligent-media-processing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bullmq": "^5.80.9",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "image-hash": "^7.0.1",
+    "ioredis": "^5.11.1",
+    "mongoose": "^9.7.4",
+    "multer": "^2.2.0",
+    "opencv.js": "^1.2.1",
+    "sharp": "^0.35.3",
+    "tesseract.js": "^7.0.0",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,14 @@
+const BLUR_THRESHOLD = 100;
+
+const QUALITY = {
+    BRIGHTNESS_PENALTY: 15,
+    BLUR_PENALTY: 40,
+    OCR_PENALTY: 15,
+    LOW_RESOLUTION_PENALTY: 15,
+    DUPLICATE_PENALTY: 30,
+};
+
+module.exports = {
+    BLUR_THRESHOLD,
+    QUALITY,
+};
