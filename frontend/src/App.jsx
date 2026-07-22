@@ -59,9 +59,9 @@ function App() {
 
     const interval = setInterval(async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:5000/api/images/status/${imageId}`
-        );
+          const response = await axios.get(
+    `https://intelligent-media-processing-65w5.onrender.com/api/images/status/${imageId}`
+  );
 
         setStatus(response.data.status);
 
