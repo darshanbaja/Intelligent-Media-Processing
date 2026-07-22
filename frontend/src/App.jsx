@@ -35,14 +35,14 @@ function App() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/images/upload",
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+  "https://intelligent-media-processing-65w5.onrender.com/api/images/upload",
+  formData,
+  {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  }
+);
 
       setImageId(response.data.imageId);
       setStatus("pending");
