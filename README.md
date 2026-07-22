@@ -291,6 +291,17 @@ Each uploaded image is analyzed for:
 
 ---
 
+## Assumptions
+
+- The application accepts valid image files (e.g., JPG, JPEG, PNG) for processing.
+- MongoDB Atlas and Redis services are available and properly configured.
+- Image processing is performed asynchronously using BullMQ, so results are not available immediately after upload.
+- OCR accuracy depends on the quality, resolution, and readability of the uploaded image.
+- Duplicate detection is based on the implemented comparison logic and may not detect every visually similar image.
+- The deployed application may take a few seconds to respond if the hosting service is waking up after a period of inactivity (cold start on Render).
+
+---
+
 # 🌟 Future Improvements
 
 - User Authentication
