@@ -6,6 +6,8 @@ const connectDB = require("./config/db");
 
 const imageRoutes = require("./routes/imageRoutes");
 
+const startWorker = require("./workers/imageWorker");
+
 dotenv.config();
 
 // Connect to MongoDB
@@ -32,4 +34,6 @@ app.get("/", (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`🚀 Server is running on port ${PORT}`);
+
+    startWorker();
 });

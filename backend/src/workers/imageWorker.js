@@ -17,7 +17,7 @@ const { calculateQuality } = require("../services/qualityService");
 
 const { getMetadata } = require("../services/metadataService");
 const { extractText } = require("../services/ocrService");
-
+function startWorker() {
 const worker = new Worker(
     "image-processing",
     async (job) => {
@@ -118,3 +118,8 @@ worker.on("completed", (job) => {
 worker.on("failed", (job, err) => {
     console.log(`❌ Job ${job?.id} failed: ${err.message}`);
 });
+
+    console.log("✅ BullMQ Worker Started");
+}
+
+module.exports = startWorker;
