@@ -19,6 +19,14 @@ An AI-powered image processing system built with **Node.js, Express, React, Mong
 
 ---
 
+## Live Demo
+
+🌐 Frontend: https://intelligent-media-processing-frontend-syck.onrender.com
+
+⚙️ Backend API: https://intelligent-media-processing-65w5.onrender.com
+
+---
+
 ## 📸 Application Screenshots
 
 ### 🏠 Home Page
